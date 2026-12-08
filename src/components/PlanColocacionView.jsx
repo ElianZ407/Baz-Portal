@@ -499,10 +499,17 @@ export const PlanColocacionView = () => {
   const loadFromCloud = async () => {
     if (!isSupabaseConfigured()) {
       setCloudStatus('offline');
+      showToast('Sin conexión a la nube.', 'error');
       return;
     }
     setCloudStatus('loading');
-    applyCloudRows(await fetchPlanesColocacionDb());
+    const rows = await fetchPlanesColocacionDb();
+    applyCloudRows(rows);
+    if (rows) {
+      showToast('Datos actualizados desde la nube.', 'success');
+    } else {
+      showToast('No se pudieron cargar los datos de la nube.', 'error');
+    }
   };
 
   useEffect(() => {
